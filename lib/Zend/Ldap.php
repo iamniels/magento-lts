@@ -772,10 +772,8 @@ class Zend_Ldap
 
         $this->disconnect();
 
-        /* Only OpenLDAP 2.2 + supports URLs so if SSL is not requested, just
-         * use the old form.
-         */
-        $resource = ($useUri) ? @ldap_connect($this->_connectString) : @ldap_connect($host, $port);
+        /* PHP 8.3 deprecates the two-parameter ldap_connect() signature: always connect by URI. */
+        $resource = @ldap_connect($this->_connectString);
 
         if (is_resource($resource) === true) {
             $this->_resource = $resource;
